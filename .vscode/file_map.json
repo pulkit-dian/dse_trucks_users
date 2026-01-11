@@ -1,0 +1,130 @@
+{
+  "save_user_session.dart": {
+    "old_identifier_name": "saveUserSession",
+    "new_identifier_name": "saveUserSession",
+    "type": "A",
+    "is_deleted": false,
+    "current_checksum": "2f62888b1967df538cce4f5c053249a190598ff0fb158952044ee030a98a2d82",
+    "original_checksum": "2f62888b1967df538cce4f5c053249a190598ff0fb158952044ee030a98a2d82"
+  },
+  "start_location_tracking.dart": {
+    "old_identifier_name": "startLocationTracking",
+    "new_identifier_name": "startLocationTracking",
+    "type": "A",
+    "is_deleted": false,
+    "current_checksum": "ebd30cd44fe8a14607ee30fcc45c8a53e5577e664f8be85998df4f807b951bf2",
+    "original_checksum": "ebd30cd44fe8a14607ee30fcc45c8a53e5577e664f8be85998df4f807b951bf2"
+  },
+  "open_setting_action.dart": {
+    "old_identifier_name": "openSettingAction",
+    "new_identifier_name": "openSettingAction",
+    "type": "A",
+    "is_deleted": false,
+    "current_checksum": "932405c9ad8b11726cdff3c126c6779cfbc5df6aa3a2f8707939fe4e62ab1c37",
+    "original_checksum": "932405c9ad8b11726cdff3c126c6779cfbc5df6aa3a2f8707939fe4e62ab1c37"
+  },
+  "pick_media.dart": {
+    "old_identifier_name": "pickMedia",
+    "new_identifier_name": "pickMedia",
+    "type": "A",
+    "is_deleted": false,
+    "current_checksum": "3682bc5abd0e929793fd1295d43033f36ff59e951fcedc862dda06aebd48cecc",
+    "original_checksum": "3682bc5abd0e929793fd1295d43033f36ff59e951fcedc862dda06aebd48cecc"
+  },
+  "loginto_supbase.dart": {
+    "old_identifier_name": "logintoSupbase",
+    "new_identifier_name": "logintoSupbase",
+    "type": "A",
+    "is_deleted": false,
+    "current_checksum": "d945ac3ab869236d948d245aeaac12bb967b38a24c031e153601acbcf561928d",
+    "original_checksum": "d945ac3ab869236d948d245aeaac12bb967b38a24c031e153601acbcf561928d"
+  },
+  "insert_user_profile_in_supbase.dart": {
+    "old_identifier_name": "insertUserProfileInSupbase",
+    "new_identifier_name": "insertUserProfileInSupbase",
+    "type": "A",
+    "is_deleted": false,
+    "current_checksum": "d7e7ff08c62722c37583eb403b5fad8ea7a132ed109b6b3cc6c40918bb38d63f",
+    "original_checksum": "d7e7ff08c62722c37583eb403b5fad8ea7a132ed109b6b3cc6c40918bb38d63f"
+  },
+  "insert_msg_supabase.dart": {
+    "old_identifier_name": "insertMsgSupabase",
+    "new_identifier_name": "insertMsgSupabase",
+    "type": "A",
+    "is_deleted": false,
+    "current_checksum": "b12a019f1791249e2bda3f97328f79bb64ca6c50f7b2ecfc4a0af6c4234928fe",
+    "original_checksum": "538ad78ac4cad437f487a8792727fcb60920433e9ded49fa904d437e4923ece5"
+  },
+  "insert_img_supabase.dart": {
+    "old_identifier_name": "insertImgSupabase",
+    "new_identifier_name": "insertImgSupabase",
+    "type": "A",
+    "is_deleted": false,
+    "current_checksum": "24b6c1ed12e0452450bd505f2535e8602b2d8bc3d52ec5a7afc9e570b81940ce",
+    "original_checksum": "24b6c1ed12e0452450bd505f2535e8602b2d8bc3d52ec5a7afc9e570b81940ce"
+  },
+  "log_out_supabase.dart": {
+    "old_identifier_name": "logOutSupabase",
+    "new_identifier_name": "logOutSupabase",
+    "type": "A",
+    "is_deleted": false,
+    "current_checksum": "cb0dee948154d1390b70186a362c62544486d974340342285a975dc7d4c8b7d4",
+    "original_checksum": "cb0dee948154d1390b70186a362c62544486d974340342285a975dc7d4c8b7d4"
+  },
+  "get_inset_bottom_padding.dart": {
+    "old_identifier_name": "getInsetBottomPadding",
+    "new_identifier_name": "getInsetBottomPadding",
+    "type": "A",
+    "is_deleted": false,
+    "current_checksum": "584cadefa9cd1ed66ccb415ba7c9d6faebce27cb4675845e322c1e4bb3686959",
+    "original_checksum": "584cadefa9cd1ed66ccb415ba7c9d6faebce27cb4675845e322c1e4bb3686959"
+  },
+  "get_and_save_fcm_token.dart": {
+    "old_identifier_name": "getAndSaveFcmToken",
+    "new_identifier_name": "getAndSaveFcmToken",
+    "type": "A",
+    "is_deleted": false,
+    "current_checksum": "64b241787234d9c1b254c1948630a53b45beba0ce201cf842f12b5c0b661dc83",
+    "original_checksum": "654db2e6a7fbc0a091cbe255019c7fe77da19525c4ac3e723a51c34aad880b71"
+  },
+  "init_foreground_notifications.dart": {
+    "old_identifier_name": "initForegroundNotifications",
+    "new_identifier_name": "initForegroundNotifications",
+    "type": "A",
+    "is_deleted": false,
+    "current_checksum": "98e70ad7cb0a2f0da190824ce7342b8ab538c8633f40924f9752cd995a320094",
+    "original_checksum": "98e70ad7cb0a2f0da190824ce7342b8ab538c8633f40924f9752cd995a320094"
+  },
+  "jobs_tab.dart": {
+    "old_identifier_name": "JobsTab",
+    "new_identifier_name": "JobsTab",
+    "type": "W",
+    "is_deleted": false,
+    "current_checksum": "d56e7ae8ad75445b38c211b6c8db008f8606649fc6f8ff72149a853e7d2457f2",
+    "original_checksum": "d56e7ae8ad75445b38c211b6c8db008f8606649fc6f8ff72149a853e7d2457f2"
+  },
+  "chat_widget.dart": {
+    "old_identifier_name": "ChatWidget",
+    "new_identifier_name": "ChatWidget",
+    "type": "W",
+    "is_deleted": false,
+    "current_checksum": "4050411582aca6f726a49389b2ef4803593cfbcdf5c7a370497cc95e83e8d6ac",
+    "original_checksum": "4050411582aca6f726a49389b2ef4803593cfbcdf5c7a370497cc95e83e8d6ac"
+  },
+  "custom_functions.dart": {
+    "old_identifier_name": "CustomFunctions",
+    "new_identifier_name": "CustomFunctions",
+    "type": "F",
+    "is_deleted": false,
+    "current_checksum": "252b834fdad265b829fbab74cbe7036891ce064190953194f242b82315ff058a",
+    "original_checksum": "252b834fdad265b829fbab74cbe7036891ce064190953194f242b82315ff058a"
+  },
+  "pubspec.yaml": {
+    "old_identifier_name": "pubspec.yaml",
+    "new_identifier_name": "pubspec.yaml",
+    "type": "D",
+    "is_deleted": false,
+    "current_checksum": "b6617cc92e51a9bf7966def4f616bd467f89fc45cc7e808c4b80dce721686342",
+    "original_checksum": "99ce30a6b4c6db76834d47c3f34f5a953ba17b1a5c1e008306bb5aced6f7a395"
+  }
+}
