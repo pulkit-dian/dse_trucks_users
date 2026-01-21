@@ -11,6 +11,8 @@ import 'package:flutter/material.dart';
 
 import 'dart:math';
 
+import 'package:image_picker/image_picker.dart';
+
 import 'package:path/path.dart' as p;
 
 import 'package:supabase_flutter/supabase_flutter.dart';

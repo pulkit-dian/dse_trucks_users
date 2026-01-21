@@ -52,7 +52,7 @@
     "new_identifier_name": "insertMsgSupabase",
     "type": "A",
     "is_deleted": false,
-    "current_checksum": "b12a019f1791249e2bda3f97328f79bb64ca6c50f7b2ecfc4a0af6c4234928fe",
+    "current_checksum": "538ad78ac4cad437f487a8792727fcb60920433e9ded49fa904d437e4923ece5",
     "original_checksum": "538ad78ac4cad437f487a8792727fcb60920433e9ded49fa904d437e4923ece5"
   },
   "insert_img_supabase.dart": {
@@ -84,7 +84,7 @@
     "new_identifier_name": "getAndSaveFcmToken",
     "type": "A",
     "is_deleted": false,
-    "current_checksum": "64b241787234d9c1b254c1948630a53b45beba0ce201cf842f12b5c0b661dc83",
+    "current_checksum": "5215abb90cf249e3c1c4e92b57cfed92496ecaf8cf18684502e7b8a1c77c1a4f",
     "original_checksum": "654db2e6a7fbc0a091cbe255019c7fe77da19525c4ac3e723a51c34aad880b71"
   },
   "init_foreground_notifications.dart": {
@@ -92,7 +92,7 @@
     "new_identifier_name": "initForegroundNotifications",
     "type": "A",
     "is_deleted": false,
-    "current_checksum": "98e70ad7cb0a2f0da190824ce7342b8ab538c8633f40924f9752cd995a320094",
+    "current_checksum": "edcaad18f272f23b39b3d43933c9f59162eb79440f5a4ef280e9b21c24c38bc4",
     "original_checksum": "98e70ad7cb0a2f0da190824ce7342b8ab538c8633f40924f9752cd995a320094"
   },
   "jobs_tab.dart": {
@@ -100,7 +100,7 @@
     "new_identifier_name": "JobsTab",
     "type": "W",
     "is_deleted": false,
-    "current_checksum": "d56e7ae8ad75445b38c211b6c8db008f8606649fc6f8ff72149a853e7d2457f2",
+    "current_checksum": "fbd4bebaa6c5ee4e252bde870ec9960744fd8236303beaa5d4ea6398ca487358",
     "original_checksum": "d56e7ae8ad75445b38c211b6c8db008f8606649fc6f8ff72149a853e7d2457f2"
   },
   "chat_widget.dart": {
@@ -108,7 +108,7 @@
     "new_identifier_name": "ChatWidget",
     "type": "W",
     "is_deleted": false,
-    "current_checksum": "4050411582aca6f726a49389b2ef4803593cfbcdf5c7a370497cc95e83e8d6ac",
+    "current_checksum": "8b0788e1513a75d8de785fbdd5ffc67340e5cfd145f15a7500707a48ab2ecbde",
     "original_checksum": "4050411582aca6f726a49389b2ef4803593cfbcdf5c7a370497cc95e83e8d6ac"
   },
   "custom_functions.dart": {
@@ -124,7 +124,7 @@
     "new_identifier_name": "pubspec.yaml",
     "type": "D",
     "is_deleted": false,
-    "current_checksum": "b6617cc92e51a9bf7966def4f616bd467f89fc45cc7e808c4b80dce721686342",
+    "current_checksum": "d48335982908792d98a5383e6da279e9957f3f87691b8dded77da5f213f80607",
     "original_checksum": "99ce30a6b4c6db76834d47c3f34f5a953ba17b1a5c1e008306bb5aced6f7a395"
   }
 }

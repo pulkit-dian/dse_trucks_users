@@ -106,18 +106,20 @@ class _DriverInfoHubWidgetState extends State<DriverInfoHubWidget> {
         ),
         body: SafeArea(
           top: true,
-          child: Column(
-            mainAxisSize: MainAxisSize.max,
-            children: [
-              FlutterFlowWebView(
-                content:
-                    'https://appprod.dsetrucks.com.au:7810/TMSDriverAPI/api/Page/_home',
-                bypass: true,
-                height: MediaQuery.sizeOf(context).height * 0.8,
-                verticalScroll: true,
-                horizontalScroll: false,
-              ),
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              children: [
+                FlutterFlowWebView(
+                  content:
+                      'https://appprod.dsetrucks.com.au:7810/TMSDriverAPI/api/Page/_home',
+                  bypass: true,
+                  height: MediaQuery.sizeOf(context).height,
+                  verticalScroll: true,
+                  horizontalScroll: false,
+                ),
+              ],
+            ),
           ),
         ),
       ),

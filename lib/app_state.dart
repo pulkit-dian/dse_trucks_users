@@ -35,6 +35,10 @@ class FFAppState extends ChangeNotifier {
       _faceReconization =
           prefs.getBool('ff_faceReconization') ?? _faceReconization;
     });
+    _safeInit(() {
+      _navigatetochatPage =
+          prefs.getBool('ff_navigatetochatPage') ?? _navigatetochatPage;
+    });
   }
 
   void update(VoidCallback callback) {
@@ -76,6 +80,13 @@ class FFAppState extends ChangeNotifier {
   set faceReconization(bool value) {
     _faceReconization = value;
     prefs.setBool('ff_faceReconization', value);
+  }
+
+  bool _navigatetochatPage = false;
+  bool get navigatetochatPage => _navigatetochatPage;
+  set navigatetochatPage(bool value) {
+    _navigatetochatPage = value;
+    prefs.setBool('ff_navigatetochatPage', value);
   }
 }
 

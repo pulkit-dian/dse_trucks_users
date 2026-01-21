@@ -89,7 +89,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
             }
           } else {
             if (loggedIn) {
-              context.goNamed(JobsPageWidget.routeName);
+              context.pushNamed(JobsPageWidget.routeName);
             } else {
               context.goNamed(LoginPageWidget.routeName);
             }
@@ -224,7 +224,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                     shape: BoxShape.circle,
                   ),
                   child: Image.asset(
-                    'assets/images/ic_launcher-playstore.png',
+                    'assets/images/ChatGPT_Image_Jan_8_2026_(1).png',
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -275,7 +275,29 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                         ),
                   ),
                 ),
-              ],
+                if (FFAppState().faceReconization)
+                  Align(
+                    alignment: AlignmentDirectional(0.0, 0.0),
+                    child: Text(
+                      'Face ID is enabled. Please authenticate to access the app',
+                      textAlign: TextAlign.center,
+                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontWeight,
+                              fontStyle: FontStyle.italic,
+                            ),
+                            color: FlutterFlowTheme.of(context).warning,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .fontWeight,
+                            fontStyle: FontStyle.italic,
+                          ),
+                    ),
+                  ),
+              ].divide(SizedBox(height: 30.0)),
             ),
           ),
         ),

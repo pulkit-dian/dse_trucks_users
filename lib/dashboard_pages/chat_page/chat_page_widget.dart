@@ -4,12 +4,11 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/widgets/dashboard_bottom_nav_bar/dashboard_bottom_nav_bar_widget.dart';
-import 'dart:async';
 import 'dart:ui';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'chat_page_model.dart';
@@ -29,31 +28,22 @@ class _ChatPageWidgetState extends State<ChatPageWidget> {
   late ChatPageModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
-  late StreamSubscription<bool> _keyboardVisibilitySubscription;
-  bool _isKeyboardVisible = false;
 
   @override
   void initState() {
     super.initState();
     _model = createModel(context, () => ChatPageModel());
 
-    if (!isWeb) {
-      _keyboardVisibilitySubscription =
-          KeyboardVisibilityController().onChange.listen((bool visible) {
-        safeSetState(() {
-          _isKeyboardVisible = visible;
-        });
-      });
-    }
+    // On page load action.
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      FFAppState().navigatetochatPage = false;
+    });
   }
 
   @override
   void dispose() {
     _model.dispose();
 
-    if (!isWeb) {
-      _keyboardVisibilitySubscription.cancel();
-    }
     super.dispose();
   }
 
@@ -125,15 +115,11 @@ class _ChatPageWidgetState extends State<ChatPageWidget> {
           top: true,
           child: Stack(
             children: [
-              Container(
+              custom_widgets.ChatWidget(
                 width: MediaQuery.sizeOf(context).width,
                 height: MediaQuery.sizeOf(context).height,
-                child: custom_widgets.ChatWidget(
-                  width: MediaQuery.sizeOf(context).width,
-                  height: MediaQuery.sizeOf(context).height,
-                  branchId: FFAppState().branchid,
-                  userId: currentUserUid,
-                ),
+                branchId: FFAppState().branchid,
+                userId: currentUserUid,
               ),
               Align(
                 alignment: AlignmentDirectional(0.0, 1.0),
@@ -142,9 +128,7 @@ class _ChatPageWidgetState extends State<ChatPageWidget> {
                   updateCallback: () => safeSetState(() {}),
                   child: DashboardBottomNavBarWidget(
                     selectedPageIndex: 1,
-                    isHidden: isWeb
-                        ? MediaQuery.viewInsetsOf(context).bottom > 0
-                        : _isKeyboardVisible,
+                    isHidden: false,
                   ),
                 ),
               ),

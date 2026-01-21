@@ -117,70 +117,58 @@ class _JobsTabState extends State<JobsTab> {
     })();
     """;
 
-    return SafeArea(
-      bottom: true,
-      child: Scaffold(
-        body: Stack(
-          children: [
-            InAppWebView(
-              initialUrlRequest: URLRequest(url: WebUri(urlJobsWebsite)),
-              initialSettings: _settings,
-              initialUserScripts: UnmodifiableListView<UserScript>([
-                UserScript(
-                  source: injectionSource,
-                  injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
-                ),
-              ]),
-              onWebViewCreated: (controller) {
-                // NEW: Store the controller for later use (e.g., in dispose)
-                _webViewController = controller;
-                controller.addJavaScriptHandler(
-                  handlerName: 'LogoutHandler',
-                  callback: (args) {
-                    if (args.isNotEmpty && args[0] == 'LOGOUT_DETECTED') {
-                      if (widget.onLogout != null) {
-                        widget.onLogout!(true);
-                      } else {
-                        // Fallback if no callback provided
-                        debugPrint("Logout detected but no callback provided.");
-                      }
-                    }
-                  },
-                );
-              },
-              onLoadStart: (controller, url) {
-                setState(() => _isLoading = true);
-              },
-              onLoadStop: (controller, url) async {
-                setState(() => _isLoading = false);
-              },
-              onProgressChanged: (controller, progress) {
-                if (progress == 100) {
-                  setState(() => _isLoading = false);
+    return Expanded(
+      child: InAppWebView(
+        initialUrlRequest: URLRequest(url: WebUri(urlJobsWebsite)),
+        initialSettings: _settings,
+        initialUserScripts: UnmodifiableListView<UserScript>([
+          UserScript(
+            source: injectionSource,
+            injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+          ),
+        ]),
+        onWebViewCreated: (controller) {
+          // NEW: Store the controller for later use (e.g., in dispose)
+          _webViewController = controller;
+          controller.addJavaScriptHandler(
+            handlerName: 'LogoutHandler',
+            callback: (args) {
+              if (args.isNotEmpty && args[0] == 'LOGOUT_DETECTED') {
+                if (widget.onLogout != null) {
+                  widget.onLogout!(true);
+                } else {
+                  // Fallback if no callback provided
+                  debugPrint("Logout detected but no callback provided.");
                 }
-              },
-              onReceivedError: (controller, request, error) {
-                if (request.isForMainFrame ?? true) {
-                  Future.delayed(const Duration(seconds: 2), () {
-                    if (mounted) controller.reload();
-                  });
-                }
-              },
-              onReceivedHttpError: (controller, request, error) {
-                if (request.url.toString() == urlJobsWebsite) {
-                  Future.delayed(const Duration(seconds: 2), () {
-                    if (mounted) controller.reload();
-                  });
-                }
-              },
-            ),
-            if (_isLoading)
-              Container(
-                color: Colors.white, // Opaque loader
-                child: const Center(child: CircularProgressIndicator()),
-              ),
-          ],
-        ),
+              }
+            },
+          );
+        },
+        onLoadStart: (controller, url) {
+          setState(() => _isLoading = true);
+        },
+        onLoadStop: (controller, url) async {
+          setState(() => _isLoading = false);
+        },
+        onProgressChanged: (controller, progress) {
+          if (progress == 100) {
+            setState(() => _isLoading = false);
+          }
+        },
+        onReceivedError: (controller, request, error) {
+          if (request.isForMainFrame ?? true) {
+            Future.delayed(const Duration(seconds: 2), () {
+              if (mounted) controller.reload();
+            });
+          }
+        },
+        onReceivedHttpError: (controller, request, error) {
+          if (request.url.toString() == urlJobsWebsite) {
+            Future.delayed(const Duration(seconds: 2), () {
+              if (mounted) controller.reload();
+            });
+          }
+        },
       ),
     );
   }

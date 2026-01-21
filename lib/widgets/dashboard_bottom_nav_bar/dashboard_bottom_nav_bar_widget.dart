@@ -85,7 +85,7 @@ class _DashboardBottomNavBarWidgetState
                     size: 24.0,
                   ),
                   onPressed: () async {
-                    context.goNamed(
+                    context.pushNamed(
                       JobsPageWidget.routeName,
                       extra: <String, dynamic>{
                         kTransitionInfoKey: TransitionInfo(

@@ -20,17 +20,20 @@ Future<void> initForegroundNotifications() async {
   try {
     final service = NotificationService();
     await service.init();
+
     //register the backgorund handler defien in notificationservice
     FirebaseMessaging.onBackgroundMessage(fcmBackgroundHandler);
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
-      print('forefround message received');
       service.showNotification(message);
     });
-    //for handling message tap in backgorund state
-    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      print('notification tap for background navigation');
-      //_handleNotificationInteraction(message);
+
+    // For hadling notificaiton in teminated State
+    FirebaseMessaging.instance.getInitialMessage().then((message) {
+      if (message != null) {
+        // Navigate here as well
+        FFAppState().navigatetochatPage = true;
+      }
     });
   } catch (e) {
     print('error in initnotification fun $e');

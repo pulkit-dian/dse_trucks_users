@@ -50,7 +50,6 @@ class ChatWidget extends StatefulWidget {
 class _ChatWidgetState extends State<ChatWidget> {
   late Stream<List<MessagesDataRow>> _messagesStream;
   final _messageController = TextEditingController();
-  final _scrollController = ScrollController();
   final List<FFUploadedFile> _attachedFiles = [];
   bool _isSending = false;
 
@@ -61,12 +60,12 @@ class _ChatWidgetState extends State<ChatWidget> {
   }
 
   void _setupMessagesStream() {
-    // Set up the real-time stream from Supabase
+    // Order by descending so newest messages are first (for reverse list)
     _messagesStream = Supabase.instance.client
         .from('messages_data')
         .stream(primaryKey: ['id'])
         .eq('user_id', widget.userId)
-        .order('created_dt', ascending: true)
+        .order('created_dt', ascending: false)
         .map((maps) =>
             maps.map((map) => MessagesDataTable().createRow(map)).toList());
   }
@@ -74,21 +73,7 @@ class _ChatWidgetState extends State<ChatWidget> {
   @override
   void dispose() {
     _messageController.dispose();
-    _scrollController.dispose();
     super.dispose();
-  }
-
-  void _scrollToBottom() {
-    // A small delay ensures the list has rendered before we scroll.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollController.hasClients) {
-        _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeOut,
-        );
-      }
-    });
   }
 
   Future<void> _sendMessage() async {
@@ -170,8 +155,10 @@ class _ChatWidgetState extends State<ChatWidget> {
     context.watch<FFAppState>(); // To access FlutterFlowTheme, etc.
 
     return Container(
+      // Use constrained width/height if provided, else fill parent
       width: widget.width,
       height: widget.height,
+      color: FlutterFlowTheme.of(context).primaryBackground,
       child: Column(
         children: [
           // Chat Messages Area
@@ -179,8 +166,8 @@ class _ChatWidgetState extends State<ChatWidget> {
             child: StreamBuilder<List<MessagesDataRow>>(
               stream: _messagesStream,
               builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting &&
-                    !snapshot.hasData) {
+                // Show loader only on initial load
+                if (!snapshot.hasData) {
                   return Center(
                     child: CircularProgressIndicator(
                       valueColor: AlwaysStoppedAnimation<Color>(
@@ -201,10 +188,10 @@ class _ChatWidgetState extends State<ChatWidget> {
                   );
                 }
 
-                _scrollToBottom();
-
+                // Reverse ListView
                 return ListView.builder(
-                  controller: _scrollController,
+                  reverse: true, // This keeps latest messages at the bottom
+                  physics: const AlwaysScrollableScrollPhysics(),
                   padding:
                       EdgeInsets.symmetric(vertical: 16.0, horizontal: 8.0),
                   itemCount: messages.length,
@@ -355,6 +342,7 @@ class _ChatWidgetState extends State<ChatWidget> {
                       ? Container(
                           height: 70,
                           width: 70,
+                          color: Colors.black12,
                           child: Icon(Icons.video_collection))
                       : Image.memory(
                           file.bytes ?? Uint8List(0),

@@ -11,9 +11,9 @@ import 'package:flutter/material.dart';
 
 import 'package:firebase_core/firebase_core.dart';
 
-import 'package:firebase_messaging/firebase_messaging.dart';
-
 import 'dart:io';
+
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 /// Set your action name, define your arguments and return parameter, and then
 /// add the boilerplate code using the green button on the right!
