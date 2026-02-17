@@ -1,5 +1,8 @@
 plugins {
    id "com.android.application"
+    // START: FlutterFire Configuration
+    id 'com.google.gms.google-services'
+    // END: FlutterFire Configuration
    id "kotlin-android"
    id "dev.flutter.flutter-gradle-plugin"
 }
@@ -29,8 +32,10 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace "com.dsetrucks"
+    namespace "com.dsetrucks.users"
     compileSdkVersion 35
+    ndkVersion = "28.2.13676358"
+
     
 
     compileOptions {
@@ -54,7 +59,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId "com.dsetrucks"
+        applicationId "com.dsetrucks.users"
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion 35
         versionCode flutterVersionCode.toInteger()

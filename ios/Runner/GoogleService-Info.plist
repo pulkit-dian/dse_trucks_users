@@ -9,7 +9,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.dsetrucks</string>
+	<string>com.dsetrucks.users</string>
 	<key>PROJECT_ID</key>
 	<string>dse-trucks-driver-app</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:1059436249920:ios:8310b52a3a6b12d42f30a5</string>
+	<string>1:1059436249920:ios:48b452fe05b14e5d2f30a5</string>
 </dict>
 </plist>

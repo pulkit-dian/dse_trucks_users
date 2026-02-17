@@ -1,4 +1,4 @@
-package com.dsetrucks;
+package com.dsetrucks.users;
 
 import androidx.test.rule.ActivityTestRule;
 import dev.flutter.plugins.integration_test.FlutterTestRunner;

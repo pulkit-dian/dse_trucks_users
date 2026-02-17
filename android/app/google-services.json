@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "1059436249920",
+    "project_id": "dse-trucks-driver-app",
+    "storage_bucket": "dse-trucks-driver-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1059436249920:android:200b9658bf10dd052f30a5",
+        "android_client_info": {
+          "package_name": "com.dsetrucks"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBBqFXXxQ3xjoDkjTiizzqceaKeWnKD5eM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1059436249920:android:c061630dca5c51ed2f30a5",
+        "android_client_info": {
+          "package_name": "com.dsetrucks.admin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBBqFXXxQ3xjoDkjTiizzqceaKeWnKD5eM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1059436249920:android:cefeed211da5e71d2f30a5",
+        "android_client_info": {
+          "package_name": "com.dsetrucks.users"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBBqFXXxQ3xjoDkjTiizzqceaKeWnKD5eM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
