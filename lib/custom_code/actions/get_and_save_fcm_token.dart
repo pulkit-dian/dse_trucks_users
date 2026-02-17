@@ -33,12 +33,12 @@ Future<String?> getAndSaveFcmToken() async {
           storageBucket: "dse-trucks-driver-app.firebasestorage.app",
         ),
       );
-
-      FirebaseMessaging messaging = FirebaseMessaging.instance;
-      String? token = await messaging.getToken();
-      print('FCM Token is $token');
-      return token;
     }
+
+    FirebaseMessaging messaging = FirebaseMessaging.instance;
+    String? token = await messaging.getToken();
+    print('FCM Token is $token');
+    return token;
   } catch (e) {
     print('Error initializing Firebase or getting token: $e');
     return null;
