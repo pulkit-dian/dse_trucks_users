@@ -46,7 +46,7 @@
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Your location is used while the app is open to track trips, and support driver operations.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Location access is required to provide location-based features while you are using the app.</string>
+	<string>Your location is used while the app is open to track trips, and support driver operations.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Allow access to your photo library so you can share images and videos in chats.</string>
 	<key>PermissionGroupNotification</key>
