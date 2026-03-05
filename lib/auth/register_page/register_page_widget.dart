@@ -28,11 +28,17 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
     super.initState();
     _model = createModel(context, () => RegisterPageModel());
 
-    _model.numberTextController ??= TextEditingController();
-    _model.numberFocusNode ??= FocusNode();
+    _model.firstNameTextController ??= TextEditingController();
+    _model.firstNameFocusNode ??= FocusNode();
 
-    _model.passwordTextController ??= TextEditingController();
-    _model.passwordFocusNode ??= FocusNode();
+    _model.lastNameTextController ??= TextEditingController();
+    _model.lastNameFocusNode ??= FocusNode();
+
+    _model.emailTextController ??= TextEditingController();
+    _model.emailFocusNode ??= FocusNode();
+
+    _model.addressTextController ??= TextEditingController();
+    _model.addressFocusNode ??= FocusNode();
   }
 
   @override
@@ -122,12 +128,234 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                     Column(
                       mainAxisSize: MainAxisSize.max,
                       children: [
+                        Row(
+                          mainAxisSize: MainAxisSize.max,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.max,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'First Name',
+                                    style: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .override(
+                                          font: GoogleFonts.inter(
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                  ),
+                                  Container(
+                                    width: double.infinity,
+                                    child: TextFormField(
+                                      controller:
+                                          _model.firstNameTextController,
+                                      focusNode: _model.firstNameFocusNode,
+                                      autofocus: false,
+                                      textCapitalization:
+                                          TextCapitalization.words,
+                                      textInputAction: TextInputAction.next,
+                                      obscureText: false,
+                                      decoration: InputDecoration(
+                                        isDense: true,
+                                        labelStyle: FlutterFlowTheme.of(context)
+                                            .labelMedium
+                                            .override(
+                                              font: GoogleFonts.inter(),
+                                              letterSpacing: 0.0,
+                                            ),
+                                        hintText: 'First Name',
+                                        hintStyle: FlutterFlowTheme.of(context)
+                                            .labelMedium
+                                            .override(
+                                              font: GoogleFonts.inter(),
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .secondaryText,
+                                              fontSize: 14.0,
+                                              letterSpacing: 0.0,
+                                            ),
+                                        enabledBorder: OutlineInputBorder(
+                                          borderSide: BorderSide(
+                                            color: Color(0x00000000),
+                                            width: 1.0,
+                                          ),
+                                          borderRadius:
+                                              BorderRadius.circular(12.0),
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderSide: BorderSide(
+                                            color: FlutterFlowTheme.of(context)
+                                                .primary,
+                                            width: 1.0,
+                                          ),
+                                          borderRadius:
+                                              BorderRadius.circular(12.0),
+                                        ),
+                                        errorBorder: OutlineInputBorder(
+                                          borderSide: BorderSide(
+                                            color: FlutterFlowTheme.of(context)
+                                                .error,
+                                            width: 1.0,
+                                          ),
+                                          borderRadius:
+                                              BorderRadius.circular(12.0),
+                                        ),
+                                        focusedErrorBorder: OutlineInputBorder(
+                                          borderSide: BorderSide(
+                                            color: FlutterFlowTheme.of(context)
+                                                .error,
+                                            width: 1.0,
+                                          ),
+                                          borderRadius:
+                                              BorderRadius.circular(12.0),
+                                        ),
+                                        filled: true,
+                                        fillColor: FlutterFlowTheme.of(context)
+                                            .secondaryBackground,
+                                        contentPadding:
+                                            EdgeInsetsDirectional.fromSTEB(
+                                                15.0, 20.0, 15.0, 20.0),
+                                      ),
+                                      style: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .override(
+                                            font: GoogleFonts.inter(
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                            fontSize: 16.0,
+                                            letterSpacing: 0.0,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                      cursorColor: FlutterFlowTheme.of(context)
+                                          .primaryText,
+                                      validator: _model
+                                          .firstNameTextControllerValidator
+                                          .asValidator(context),
+                                    ),
+                                  ),
+                                ].divide(SizedBox(height: 10.0)),
+                              ),
+                            ),
+                            Expanded(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.max,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Last Name',
+                                    style: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .override(
+                                          font: GoogleFonts.inter(
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                  ),
+                                  Container(
+                                    width: double.infinity,
+                                    child: TextFormField(
+                                      controller: _model.lastNameTextController,
+                                      focusNode: _model.lastNameFocusNode,
+                                      autofocus: false,
+                                      textCapitalization:
+                                          TextCapitalization.words,
+                                      textInputAction: TextInputAction.next,
+                                      obscureText: false,
+                                      decoration: InputDecoration(
+                                        isDense: true,
+                                        labelStyle: FlutterFlowTheme.of(context)
+                                            .labelMedium
+                                            .override(
+                                              font: GoogleFonts.inter(),
+                                              letterSpacing: 0.0,
+                                            ),
+                                        hintText: 'Last Name',
+                                        hintStyle: FlutterFlowTheme.of(context)
+                                            .labelMedium
+                                            .override(
+                                              font: GoogleFonts.inter(),
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .secondaryText,
+                                              fontSize: 14.0,
+                                              letterSpacing: 0.0,
+                                            ),
+                                        enabledBorder: OutlineInputBorder(
+                                          borderSide: BorderSide(
+                                            color: Color(0x00000000),
+                                            width: 1.0,
+                                          ),
+                                          borderRadius:
+                                              BorderRadius.circular(12.0),
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderSide: BorderSide(
+                                            color: FlutterFlowTheme.of(context)
+                                                .primary,
+                                            width: 1.0,
+                                          ),
+                                          borderRadius:
+                                              BorderRadius.circular(12.0),
+                                        ),
+                                        errorBorder: OutlineInputBorder(
+                                          borderSide: BorderSide(
+                                            color: FlutterFlowTheme.of(context)
+                                                .error,
+                                            width: 1.0,
+                                          ),
+                                          borderRadius:
+                                              BorderRadius.circular(12.0),
+                                        ),
+                                        focusedErrorBorder: OutlineInputBorder(
+                                          borderSide: BorderSide(
+                                            color: FlutterFlowTheme.of(context)
+                                                .error,
+                                            width: 1.0,
+                                          ),
+                                          borderRadius:
+                                              BorderRadius.circular(12.0),
+                                        ),
+                                        filled: true,
+                                        fillColor: FlutterFlowTheme.of(context)
+                                            .secondaryBackground,
+                                        contentPadding:
+                                            EdgeInsetsDirectional.fromSTEB(
+                                                15.0, 20.0, 15.0, 20.0),
+                                      ),
+                                      style: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .override(
+                                            font: GoogleFonts.inter(
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                            fontSize: 16.0,
+                                            letterSpacing: 0.0,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                      cursorColor: FlutterFlowTheme.of(context)
+                                          .primaryText,
+                                      // validator: _model
+                                      //     .lastNameTextControllerValidator
+                                      //     .asValidator(context),
+                                    ),
+                                  ),
+                                ].divide(SizedBox(height: 10.0)),
+                              ),
+                            ),
+                          ].divide(SizedBox(width: 15.0)),
+                        ),
                         Column(
                           mainAxisSize: MainAxisSize.max,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Mobile Number',
+                              'Email',
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
@@ -141,8 +369,8 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                             Container(
                               width: double.infinity,
                               child: TextFormField(
-                                controller: _model.numberTextController,
-                                focusNode: _model.numberFocusNode,
+                                controller: _model.emailTextController,
+                                focusNode: _model.emailFocusNode,
                                 autofocus: false,
                                 textCapitalization: TextCapitalization.none,
                                 textInputAction: TextInputAction.next,
@@ -155,7 +383,7 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                                         font: GoogleFonts.inter(),
                                         letterSpacing: 0.0,
                                       ),
-                                  hintText: 'Enter your mobile number',
+                                  hintText: 'Enter your email',
                                   hintStyle: FlutterFlowTheme.of(context)
                                       .labelMedium
                                       .override(
@@ -211,15 +439,11 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                                       letterSpacing: 0.0,
                                       fontWeight: FontWeight.w500,
                                     ),
-                                keyboardType: TextInputType.number,
+                                keyboardType: TextInputType.emailAddress,
                                 cursorColor:
                                     FlutterFlowTheme.of(context).primaryText,
-                                validator: _model.numberTextControllerValidator
+                                validator: _model.emailTextControllerValidator
                                     .asValidator(context),
-                                inputFormatters: [
-                                  FilteringTextInputFormatter.allow(
-                                      RegExp('[0-9]'))
-                                ],
                               ),
                             ),
                           ].divide(SizedBox(height: 10.0)),
@@ -229,7 +453,7 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'PIN',
+                              'Address',
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
@@ -243,12 +467,13 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                             Container(
                               width: double.infinity,
                               child: TextFormField(
-                                controller: _model.passwordTextController,
-                                focusNode: _model.passwordFocusNode,
+                                controller: _model.addressTextController,
+                                focusNode: _model.addressFocusNode,
                                 autofocus: false,
-                                textCapitalization: TextCapitalization.none,
-                                textInputAction: TextInputAction.done,
-                                obscureText: !_model.passwordVisibility,
+                                textCapitalization:
+                                    TextCapitalization.sentences,
+                                textInputAction: TextInputAction.next,
+                                obscureText: false,
                                 decoration: InputDecoration(
                                   isDense: true,
                                   labelStyle: FlutterFlowTheme.of(context)
@@ -257,7 +482,7 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                                         font: GoogleFonts.inter(),
                                         letterSpacing: 0.0,
                                       ),
-                                  hintText: 'Enter your PIN',
+                                  hintText: 'Enter your address',
                                   hintStyle: FlutterFlowTheme.of(context)
                                       .labelMedium
                                       .override(
@@ -302,21 +527,6 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                                   contentPadding:
                                       EdgeInsetsDirectional.fromSTEB(
                                           15.0, 20.0, 15.0, 20.0),
-                                  suffixIcon: InkWell(
-                                    onTap: () async {
-                                      setState(() => _model.passwordVisibility =
-                                          !_model.passwordVisibility);
-                                    },
-                                    focusNode: FocusNode(skipTraversal: true),
-                                    child: Icon(
-                                      _model.passwordVisibility
-                                          ? Icons.visibility_outlined
-                                          : Icons.visibility_off_outlined,
-                                      color: FlutterFlowTheme.of(context)
-                                          .secondaryText,
-                                      size: 18.0,
-                                    ),
-                                  ),
                                 ),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
@@ -328,16 +538,12 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                                       letterSpacing: 0.0,
                                       fontWeight: FontWeight.w500,
                                     ),
-                                keyboardType: TextInputType.number,
+                                maxLines: 3,
+                                minLines: 1,
                                 cursorColor:
                                     FlutterFlowTheme.of(context).primaryText,
-                                validator: _model
-                                    .passwordTextControllerValidator
+                                validator: _model.addressTextControllerValidator
                                     .asValidator(context),
-                                inputFormatters: [
-                                  FilteringTextInputFormatter.allow(
-                                      RegExp('[0-9]'))
-                                ],
                               ),
                             ),
                           ].divide(SizedBox(height: 10.0)),
@@ -351,7 +557,7 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(
-                                  'Registration feature coming soon!',
+                                  'Registration Success! we will send temporary password to your email',
                                   style: TextStyle(
                                     color: FlutterFlowTheme.of(context)
                                         .primaryText,
