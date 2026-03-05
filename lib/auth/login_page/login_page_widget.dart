@@ -662,6 +662,21 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                             borderRadius: BorderRadius.circular(14.0),
                           ),
                         ),
+                        TextButton(
+                          onPressed: () async {
+                            context.pushNamed(RegisterPageWidget.routeName);
+                          },
+                          child: Text(
+                            'Register User',
+                            style: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .override(
+                                  font: GoogleFonts.inter(),
+                                  color: FlutterFlowTheme.of(context).primary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                          ),
+                        ),
                       ].divide(SizedBox(height: 20.0)),
                     ),
                   ]

@@ -7,3 +7,4 @@ export '/home_page/home_page_widget.dart' show HomePageWidget;
 export '/dashboard_pages/chat_page/chat_page_widget.dart' show ChatPageWidget;
 export '/dashboard_pages/driver_info_hub/driver_info_hub_widget.dart'
     show DriverInfoHubWidget;
+export '/auth/register_page/register_page_widget.dart' show RegisterPageWidget;
