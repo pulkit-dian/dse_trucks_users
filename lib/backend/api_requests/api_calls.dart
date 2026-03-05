@@ -111,6 +111,49 @@ class GetDriverbranchIdCall {
       ));
 }
 
+class DriverSignUpCall {
+  static Future<ApiCallResponse> call({
+    String? firstName = '',
+    String? lastName = '',
+    String? email = '',
+    String? homeAddress = '',
+  }) async {
+    final ffApiRequestBody = '''
+{
+  "first_name": "${escapeStringForJson(firstName)}",
+  "last_name": "${escapeStringForJson(lastName)}",
+  "email": "${escapeStringForJson(email)}",
+  "home_address": "${escapeStringForJson(homeAddress)}"
+}''';
+    return ApiManager.instance.makeApiCall(
+      callName: 'driverSignUp',
+      apiUrl: 'https://dsetrucks.app.n8n.cloud/webhook/driver-sign-up',
+      callType: ApiCallType.POST,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      params: {},
+      body: ffApiRequestBody,
+      bodyType: BodyType.JSON,
+      returnBody: true,
+      encodeBodyUtf8: false,
+      decodeUtf8: false,
+      cache: false,
+      isStreamingApi: false,
+      alwaysAllowBody: false,
+    );
+  }
+
+  static bool? success(dynamic response) => castToType<bool>(getJsonField(
+        response,
+        r'''$.success''',
+      ));
+  static String? message(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.message''',
+      ));
+}
+
 class ApiPagingParams {
   int nextPageNumber = 0;
   int numItems = 0;

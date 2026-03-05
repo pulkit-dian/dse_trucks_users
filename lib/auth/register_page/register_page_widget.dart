@@ -1,10 +1,10 @@
+import '/backend/api_requests/api_calls.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'register_page_model.dart';
 export 'register_page_model.dart';
 
@@ -554,20 +554,45 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                                 !_model.formKey.currentState!.validate()) {
                               return;
                             }
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  'Registration Success! we will send temporary password to your email',
-                                  style: TextStyle(
-                                    color: FlutterFlowTheme.of(context)
-                                        .primaryText,
-                                  ),
-                                ),
-                                duration: Duration(milliseconds: 2000),
-                                backgroundColor: FlutterFlowTheme.of(context)
-                                    .secondaryBackground,
-                              ),
+                            final result = await DriverSignUpCall.call(
+                              firstName: _model.firstNameTextController.text,
+                              lastName: _model.lastNameTextController.text,
+                              email: _model.emailTextController.text,
+                              homeAddress: _model.addressTextController.text,
                             );
+                            if (result.succeeded) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    DriverSignUpCall.message(result.jsonBody) ??
+                                        'Registration Success! we will send temporary password to your email',
+                                    style: TextStyle(
+                                      color: FlutterFlowTheme.of(context)
+                                          .primaryText,
+                                    ),
+                                  ),
+                                  duration: Duration(milliseconds: 2000),
+                                  backgroundColor: FlutterFlowTheme.of(context)
+                                      .secondaryBackground,
+                                ),
+                              );
+                              context.safePop();
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    'Registration failed. Please try again.',
+                                    style: TextStyle(
+                                      color: FlutterFlowTheme.of(context)
+                                          .primaryText,
+                                    ),
+                                  ),
+                                  duration: Duration(milliseconds: 2000),
+                                  backgroundColor:
+                                      FlutterFlowTheme.of(context).error,
+                                ),
+                              );
+                            }
                           },
                           text: 'Register',
                           options: FFButtonOptions(
