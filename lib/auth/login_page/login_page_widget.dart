@@ -573,11 +573,12 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                             _shouldSetState = true;
                             if ((_model.apiResultDriverbranchId?.succeeded ??
                                 true)) {
-                              FFAppState().branchid = getJsonField(
-                                (_model.apiResultDriverbranchId?.jsonBody ??
-                                    ''),
-                                r'''$.branch_id''',
-                              );
+                              FFAppState().branchid = (getJsonField(
+                                    (_model.apiResultDriverbranchId?.jsonBody ??
+                                        ''),
+                                    r'''$.branch_id''',
+                                  ) ??
+                                  2);
                               safeSetState(() {});
                               await actions.logintoSupbase();
                               _model.fcmToken =

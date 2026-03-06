@@ -36,6 +36,17 @@ class RegisterPageModel extends FlutterFlowModel<RegisterPageWidget> {
     return null;
   }
 
+  // State field(s) for mobile widget.
+  FocusNode? mobileFocusNode;
+  TextEditingController? mobileTextController;
+  String? Function(BuildContext, String?)? mobileTextControllerValidator;
+  String? _mobileTextControllerValidator(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Mobile Number is required';
+    }
+    return null;
+  }
+
   // State field(s) for address widget.
   FocusNode? addressFocusNode;
   TextEditingController? addressTextController;
@@ -50,6 +61,7 @@ class RegisterPageModel extends FlutterFlowModel<RegisterPageWidget> {
   @override
   void initState(BuildContext context) {
     firstNameTextControllerValidator = _firstNameTextControllerValidator;
+    mobileTextControllerValidator = _mobileTextControllerValidator;
     emailTextControllerValidator = _emailTextControllerValidator;
     addressTextControllerValidator = _addressTextControllerValidator;
   }
@@ -61,6 +73,9 @@ class RegisterPageModel extends FlutterFlowModel<RegisterPageWidget> {
 
     lastNameFocusNode?.dispose();
     lastNameTextController?.dispose();
+
+    mobileFocusNode?.dispose();
+    mobileTextController?.dispose();
 
     emailFocusNode?.dispose();
     emailTextController?.dispose();

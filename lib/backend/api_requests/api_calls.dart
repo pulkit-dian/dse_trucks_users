@@ -116,6 +116,7 @@ class DriverSignUpCall {
     String? firstName = '',
     String? lastName = '',
     String? email = '',
+    String? mobile = '',
     String? homeAddress = '',
   }) async {
     final ffApiRequestBody = '''
@@ -123,6 +124,7 @@ class DriverSignUpCall {
   "first_name": "${escapeStringForJson(firstName)}",
   "last_name": "${escapeStringForJson(lastName)}",
   "email": "${escapeStringForJson(email)}",
+  "mobile": "${escapeStringForJson(mobile)}",
   "home_address": "${escapeStringForJson(homeAddress)}"
 }''';
     return ApiManager.instance.makeApiCall(
