@@ -48,11 +48,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAMDNhFqlEjnofVJXuNsFEWKkWCwTOLwY0',
-    appId: '1:1059436249920:ios:48b452fe05b14e5d2f30a5',
+    appId: '1:1059436249920:ios:52d2589460dd5dee2f30a5',
     messagingSenderId: '1059436249920',
     projectId: 'dse-trucks-driver-app',
     storageBucket: 'dse-trucks-driver-app.firebasestorage.app',
-    iosBundleId: 'com.dsetrucks.users',
+    iosBundleId: 'com.dsetrucks.user',
   );
 
   static const FirebaseOptions web = FirebaseOptions(
