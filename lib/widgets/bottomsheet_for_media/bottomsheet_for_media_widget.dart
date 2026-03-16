@@ -79,8 +79,10 @@ class _BottomsheetForMediaWidgetState extends State<BottomsheetForMediaWidget> {
                   _model.cameraImage = await actions.pickMedia(
                     'image',
                   );
-                  _model.addToCameraMedia(_model.cameraImage!.firstOrNull!);
-                  Navigator.pop(context, _model.cameraMedia.firstOrNull);
+                  if (_model.cameraImage?.isNotEmpty ?? false) {
+                    _model.addToCameraMedia(_model.cameraImage!.first);
+                    Navigator.pop(context, _model.cameraImage!.first);
+                  }
 
                   safeSetState(() {});
                 },
@@ -135,8 +137,10 @@ class _BottomsheetForMediaWidgetState extends State<BottomsheetForMediaWidget> {
                   _model.cameraVideo = await actions.pickMedia(
                     'video',
                   );
-                  _model.addToCameraMedia(_model.cameraVideo!.firstOrNull!);
-                  Navigator.pop(context, _model.cameraMedia.firstOrNull);
+                  if (_model.cameraVideo?.isNotEmpty ?? false) {
+                    _model.addToCameraMedia(_model.cameraVideo!.first);
+                    Navigator.pop(context, _model.cameraVideo!.first);
+                  }
 
                   safeSetState(() {});
                 },

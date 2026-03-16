@@ -43,6 +43,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Allow access to your camera so you can take photos and videos to share in chats.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Microphone access required for video recording</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>This app uses Face ID to secure your account and personal data</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>

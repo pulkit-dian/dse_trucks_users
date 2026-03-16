@@ -286,7 +286,7 @@ class _ChatWidgetState extends State<ChatWidget> {
       children: attachments.map((url) {
         String videoString = url.toString().toLowerCase();
         bool isVideo =
-            videoString.contains('.mp4') || videoString.contains('.MOV');
+            videoString.contains('.mp4') || videoString.contains('.mov');
         return Padding(
           padding: const EdgeInsets.only(bottom: 8.0),
           child: ClipRRect(
@@ -329,8 +329,9 @@ class _ChatWidgetState extends State<ChatWidget> {
         itemBuilder: (context, index) {
           final file = _attachedFiles[index];
           String fileUrl = file.toString().toLowerCase();
+          String fileName = file.name?.toLowerCase() ?? '';
           // print('fileurl is $fileUrl');
-          bool isVideo = fileUrl.contains('.mp4') || fileUrl.contains('.MOV');
+          bool isVideo = fileName.endsWith('.mp4') || fileName.endsWith('.mov') || fileUrl.contains('.mp4') || fileUrl.contains('.mov');
           return Padding(
             padding: const EdgeInsets.only(right: 8.0),
             child: Stack(
