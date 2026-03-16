@@ -82,7 +82,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(30.0),
                       child: Image.asset(
-                        'assets/images/Gemini_Generated_Image_p496xnp496xnp496.png',
+                        'assets/images/app_launcher_icon.png',
                         width: 100.0,
                         height: 100.0,
                         fit: BoxFit.contain,
