@@ -82,7 +82,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(30.0),
                       child: Image.asset(
-                        'assets/images/Gemini_Generated_Image_p496xnp496xnp496.png',
+                        'assets/images/app_launcher_icon.png',
                         width: 100.0,
                         height: 100.0,
                         fit: BoxFit.contain,
@@ -573,11 +573,12 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                             _shouldSetState = true;
                             if ((_model.apiResultDriverbranchId?.succeeded ??
                                 true)) {
-                              FFAppState().branchid = getJsonField(
-                                (_model.apiResultDriverbranchId?.jsonBody ??
-                                    ''),
-                                r'''$.branch_id''',
-                              );
+                              FFAppState().branchid = (getJsonField(
+                                    (_model.apiResultDriverbranchId?.jsonBody ??
+                                        ''),
+                                    r'''$.branch_id''',
+                                  ) ??
+                                  2);
                               safeSetState(() {});
                               await actions.logintoSupbase();
                               _model.fcmToken =
@@ -660,6 +661,21 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                                 ),
                             elevation: 0.0,
                             borderRadius: BorderRadius.circular(14.0),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () async {
+                            context.pushNamed(RegisterPageWidget.routeName);
+                          },
+                          child: Text(
+                            'Register User',
+                            style: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .override(
+                                  font: GoogleFonts.inter(),
+                                  color: FlutterFlowTheme.of(context).primary,
+                                  fontWeight: FontWeight.w600,
+                                ),
                           ),
                         ),
                       ].divide(SizedBox(height: 20.0)),

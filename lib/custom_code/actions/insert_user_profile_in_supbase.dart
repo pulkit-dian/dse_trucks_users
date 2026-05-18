@@ -1,4 +1,6 @@
 // Automatic FlutterFlow imports
+import 'dart:developer';
+
 import '/backend/schema/structs/index.dart';
 import '/backend/supabase/supabase.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -22,11 +24,12 @@ Future<bool> insertUserProfileInSupbase(
     return false;
   }
   try {
+    log('inster userProfile in supabse with $userId, $username, $branchId, $fcmToken');
     await supbase.from('user_profile').upsert(
       {
         'user_id': userId,
         'user_name': username,
-        'branch_id': branchId,
+        'branch_id': branchId??2,
         'fcm_token': fcmToken
       },
       onConflict: 'user_id',

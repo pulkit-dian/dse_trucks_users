@@ -40,6 +40,8 @@ Future<List<String>?> insertImgSupabase(
         contentType = 'image/png';
       } else if (extension == '.mp4') {
         contentType = 'video/mp4';
+      } else if (extension == '.mov' || extension == '.MOV') {
+        contentType = 'video/quicktime';
       }
 
       try {

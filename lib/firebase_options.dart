@@ -17,17 +17,11 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError(
-        'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
-      );
+      return web;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for android - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return android;
       case TargetPlatform.iOS:
         return ios;
       case TargetPlatform.macOS:
@@ -54,10 +48,29 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAMDNhFqlEjnofVJXuNsFEWKkWCwTOLwY0',
-    appId: '1:1059436249920:ios:8310b52a3a6b12d42f30a5',
+    appId: '1:1059436249920:ios:52d2589460dd5dee2f30a5',
     messagingSenderId: '1059436249920',
     projectId: 'dse-trucks-driver-app',
     storageBucket: 'dse-trucks-driver-app.firebasestorage.app',
-    iosBundleId: 'com.dsetrucks',
+    iosBundleId: 'com.dsetrucks.user',
   );
+
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyD84nRm6XTYMINTquwX0VeeL4HGvBp3KxA',
+    appId: '1:1059436249920:web:2210d58263ba11312f30a5',
+    messagingSenderId: '1059436249920',
+    projectId: 'dse-trucks-driver-app',
+    authDomain: 'dse-trucks-driver-app.firebaseapp.com',
+    storageBucket: 'dse-trucks-driver-app.firebasestorage.app',
+    measurementId: 'G-PGVN0C42Q0',
+  );
+
+  static const FirebaseOptions android = FirebaseOptions(
+    apiKey: 'AIzaSyBBqFXXxQ3xjoDkjTiizzqceaKeWnKD5eM',
+    appId: '1:1059436249920:android:cefeed211da5e71d2f30a5',
+    messagingSenderId: '1059436249920',
+    projectId: 'dse-trucks-driver-app',
+    storageBucket: 'dse-trucks-driver-app.firebasestorage.app',
+  );
+
 }
